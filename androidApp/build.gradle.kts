@@ -59,3 +59,17 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(project(":app"))
 }
+
+android {
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+    defaultConfig {
+        versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+    }
+}
