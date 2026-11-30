@@ -1,3 +1,4 @@
+
 name: Build Backdrop Catalog APK
 
 on:
@@ -11,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -25,19 +27,14 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools'
-          
-      - name: Check Android SDK packages
-        run: |
-          sdkmanager --list
-          
+
       - name: Check Android SDK Manager
         run: |
-             echo "ANDROID_HOME=$ANDROID_HOME"
-             echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
-             ls -la "$ANDROID_HOME/cmdline-tools"
-             find "$ANDROID_HOME" -name sdkmanager -type f
-             which sdkmanager || true
-             
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          command -v sdkmanager
+          sdkmanager --list
+
       - name: Install project Android SDK versions
         run: |
           sdkmanager "platforms;android-37" "build-tools;37.0.0"
