@@ -37,8 +37,13 @@ jobs:
 
       - name: Install project Android SDK versions
         run: |
-          sdkmanager "platforms;android-37" "build-tools;37.0.0"
-
+          sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
+          
+      - name: Verify Android SDK
+        run: |
+          ls -la "$ANDROID_HOME/platforms"
+          ls -la "$ANDROID_HOME/build-tools"
+          
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
