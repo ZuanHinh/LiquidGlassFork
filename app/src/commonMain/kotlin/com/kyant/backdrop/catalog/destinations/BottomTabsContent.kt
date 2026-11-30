@@ -4,6 +4,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
@@ -12,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.Color
@@ -35,53 +37,61 @@ fun BottomTabsContent() {
     val iconColorFilter = ColorFilter.tint(contentColor)
 
     BackdropDemoScaffold { backdrop ->
-        Column(verticalArrangement = Arrangement.spacedBy(32f.dp)) {
-            Block {
-                var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
-
-                LiquidBottomTabs(
-                    selectedTabIndex = { selectedTabIndex },
-                    onTabSelected = { selectedTabIndex = it },
-                    backdrop = backdrop,
-                    tabsCount = 3,
-                    modifier = Modifier.padding(horizontal = 36f.dp)
-                ) {
-                    repeat(3) { index ->
-                        LiquidBottomTab({ selectedTabIndex = index }) {
-                            Box(
-                                Modifier
-                                    .size(28f.dp)
-                                    .paint(airplaneModeIcon, colorFilter = iconColorFilter)
-                            )
-                            BasicText(
-                                "Tab ${index + 1}",
-                                style = TextStyle(contentColor, 12f.sp)
-                            )
+        // Keep this screen's tab examples anchored near the bottom.
+        // The bottom inset leaves room for the scaffold's floating "Pick an image" button
+        // and the system navigation area. Other catalog screens remain unchanged.
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(bottom = 112f.dp),
+            contentAlignment = Alignment.BottomCenter
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(32f.dp)) {
+                Block {
+                    var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
+                    LiquidBottomTabs(
+                        selectedTabIndex = { selectedTabIndex },
+                        onTabSelected = { selectedTabIndex = it },
+                        backdrop = backdrop,
+                        tabsCount = 3,
+                        modifier = Modifier.padding(horizontal = 36f.dp)
+                    ) {
+                        repeat(3) { index ->
+                            LiquidBottomTab({ selectedTabIndex = index }) {
+                                Box(
+                                    Modifier
+                                        .size(28f.dp)
+                                        .paint(airplaneModeIcon, colorFilter = iconColorFilter)
+                                )
+                                BasicText(
+                                    "Tab ${index + 1}",
+                                    style = TextStyle(contentColor, 12f.sp)
+                                )
+                            }
                         }
                     }
                 }
-            }
-            Block {
-                var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
-
-                LiquidBottomTabs(
-                    selectedTabIndex = { selectedTabIndex },
-                    onTabSelected = { selectedTabIndex = it },
-                    backdrop = backdrop,
-                    tabsCount = 4,
-                    modifier = Modifier.padding(horizontal = 36f.dp)
-                ) {
-                    repeat(4) { index ->
-                        LiquidBottomTab({ selectedTabIndex = index }) {
-                            Box(
-                                Modifier
-                                    .size(28f.dp)
-                                    .paint(airplaneModeIcon, colorFilter = iconColorFilter)
-                            )
-                            BasicText(
-                                "Tab ${index + 1}",
-                                style = TextStyle(contentColor, 12f.sp)
-                            )
+                Block {
+                    var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
+                    LiquidBottomTabs(
+                        selectedTabIndex = { selectedTabIndex },
+                        onTabSelected = { selectedTabIndex = it },
+                        backdrop = backdrop,
+                        tabsCount = 4,
+                        modifier = Modifier.padding(horizontal = 36f.dp)
+                    ) {
+                        repeat(4) { index ->
+                            LiquidBottomTab({ selectedTabIndex = index }) {
+                                Box(
+                                    Modifier
+                                        .size(28f.dp)
+                                        .paint(airplaneModeIcon, colorFilter = iconColorFilter)
+                                )
+                                BasicText(
+                                    "Tab ${index + 1}",
+                                    style = TextStyle(contentColor, 12f.sp)
+                                )
+                            }
                         }
                     }
                 }
