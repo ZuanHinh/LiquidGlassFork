@@ -30,6 +30,13 @@ jobs:
         run: |
           sdkmanager --list
           
+      - name: Check Android SDK Manager
+    run: |
+      echo "ANDROID_HOME=$ANDROID_HOME"
+      echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+      ls -la "$ANDROID_HOME/cmdline-tools"
+      find "$ANDROID_HOME" -name sdkmanager -type f
+      which sdkmanager || true
       - name: Install project Android SDK versions
         run: |
           sdkmanager "platforms;android-37" "build-tools;37.0.0"
