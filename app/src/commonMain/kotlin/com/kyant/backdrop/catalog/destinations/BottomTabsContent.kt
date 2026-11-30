@@ -1,10 +1,8 @@
 package com.kyant.backdrop.catalog.destinations
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
@@ -23,7 +21,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kyant.backdrop.catalog.BackdropDemoScaffold
-import com.kyant.backdrop.catalog.Block
 import com.kyant.backdrop.catalog.FlightIcon
 import com.kyant.backdrop.catalog.components.LiquidBottomTab
 import com.kyant.backdrop.catalog.components.LiquidBottomTabs
@@ -37,63 +34,29 @@ fun BottomTabsContent() {
     val iconColorFilter = ColorFilter.tint(contentColor)
 
     BackdropDemoScaffold { backdrop ->
-        // Keep this screen's tab examples anchored near the bottom.
-        // The bottom inset leaves room for the scaffold's floating "Pick an image" button
-        // and the system navigation area. Other catalog screens remain unchanged.
-        Box(
+        var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
+
+        LiquidBottomTabs(
+            selectedTabIndex = { selectedTabIndex },
+            onTabSelected = { selectedTabIndex = it },
+            backdrop = backdrop,
+            tabsCount = 4,
             modifier = Modifier
-                .fillMaxSize()
-                .padding(bottom = 112f.dp),
-            contentAlignment = Alignment.BottomCenter
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(start = 36f.dp, end = 36f.dp, bottom = 24f.dp)
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(32f.dp)) {
-                Block {
-                    var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
-                    LiquidBottomTabs(
-                        selectedTabIndex = { selectedTabIndex },
-                        onTabSelected = { selectedTabIndex = it },
-                        backdrop = backdrop,
-                        tabsCount = 3,
-                        modifier = Modifier.padding(horizontal = 36f.dp)
-                    ) {
-                        repeat(3) { index ->
-                            LiquidBottomTab({ selectedTabIndex = index }) {
-                                Box(
-                                    Modifier
-                                        .size(28f.dp)
-                                        .paint(airplaneModeIcon, colorFilter = iconColorFilter)
-                                )
-                                BasicText(
-                                    "Tab ${index + 1}",
-                                    style = TextStyle(contentColor, 12f.sp)
-                                )
-                            }
-                        }
-                    }
-                }
-                Block {
-                    var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
-                    LiquidBottomTabs(
-                        selectedTabIndex = { selectedTabIndex },
-                        onTabSelected = { selectedTabIndex = it },
-                        backdrop = backdrop,
-                        tabsCount = 4,
-                        modifier = Modifier.padding(horizontal = 36f.dp)
-                    ) {
-                        repeat(4) { index ->
-                            LiquidBottomTab({ selectedTabIndex = index }) {
-                                Box(
-                                    Modifier
-                                        .size(28f.dp)
-                                        .paint(airplaneModeIcon, colorFilter = iconColorFilter)
-                                )
-                                BasicText(
-                                    "Tab ${index + 1}",
-                                    style = TextStyle(contentColor, 12f.sp)
-                                )
-                            }
-                        }
-                    }
+            repeat(4) { index ->
+                LiquidBottomTab({ selectedTabIndex = index }) {
+                    Box(
+                        Modifier
+                            .size(28f.dp)
+                            .paint(airplaneModeIcon, colorFilter = iconColorFilter)
+                    )
+                    BasicText(
+                        "Tab ${index + 1}",
+                        style = TextStyle(contentColor, 12f.sp)
+                    )
                 }
             }
         }
