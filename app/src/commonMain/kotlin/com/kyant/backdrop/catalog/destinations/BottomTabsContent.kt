@@ -39,6 +39,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.backdrop.catalog.AppsTabIcon
 import com.kyant.backdrop.catalog.BackdropDemoScaffold
 import com.kyant.backdrop.catalog.HomeTabIcon
@@ -76,6 +79,10 @@ fun BottomTabsContent() {
 
             var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
 
+            // The scrolling content is recorded too, so the glass dock can see through to it
+            val contentBackdrop = rememberLayerBackdrop()
+            val dockBackdrop = rememberCombinedBackdrop(backdrop, contentBackdrop)
+
             // Large page title (changes with the selected tab)
             BasicText(
                 storeTabs[selectedTabIndex].title,
@@ -90,6 +97,7 @@ fun BottomTabsContent() {
             Column(
                 Modifier
                     .fillMaxSize()
+                    .layerBackdrop(contentBackdrop)
                     .statusBarsPadding()
                     .padding(top = 72f.dp)
                     .verticalScroll(rememberScrollState()),
@@ -107,14 +115,12 @@ fun BottomTabsContent() {
                             .background(Brush.linearGradient(colors))
                     )
                 }
-                // Keep the last card clear of the dock
-                Spacer(Modifier.navigationBarsPadding().height(120f.dp))
             }
 
             LiquidBottomTabs(
                 selectedTabIndex = { selectedTabIndex },
                 onTabSelected = { selectedTabIndex = it },
-                backdrop = backdrop,
+                backdrop = dockBackdrop,
                 tabsCount = storeTabs.size,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
