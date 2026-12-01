@@ -1,6 +1,14 @@
 package com.kyant.backdrop.catalog.destinations
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,6 +45,12 @@ import com.kyant.backdrop.catalog.components.LiquidBottomTabs
 
 private class StoreTab(val title: String, val icon: ImageVector)
 
+private val placeholderGradients = listOf(
+    listOf(Color(0xFFFF9A8B), Color(0xFFFF6A88)),
+    listOf(Color(0xFF84FAB0), Color(0xFF8FD3F4)),
+    listOf(Color(0xFFA18CD1), Color(0xFFFBC2EB))
+)
+
 private val storeTabs = listOf(
     StoreTab("Trang chủ", HomeTabIcon),
     StoreTab("Ứng dụng", AppsTabIcon),
@@ -67,6 +81,27 @@ fun BottomTabsContent() {
                     .padding(start = 20f.dp, top = 16f.dp),
                 style = TextStyle(contentColor, 34f.sp, FontWeight.Bold)
             )
+
+            // Temporary showcase: 3 equal 3:4 cards, total width = dock width
+            Row(
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .statusBarsPadding()
+                    .padding(start = horizontalMargin, end = horizontalMargin, top = 88f.dp)
+                    .widthIn(max = maxDockWidth)
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12f.dp)
+            ) {
+                placeholderGradients.forEach { colors ->
+                    Box(
+                        Modifier
+                            .weight(1f)
+                            .aspectRatio(3f / 4f)
+                            .clip(RoundedCornerShape(20f.dp))
+                            .background(Brush.linearGradient(colors))
+                    )
+                }
+            }
 
             LiquidBottomTabs(
                 selectedTabIndex = { selectedTabIndex },
