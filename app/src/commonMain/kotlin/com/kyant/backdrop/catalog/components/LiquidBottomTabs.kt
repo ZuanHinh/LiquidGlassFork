@@ -75,7 +75,14 @@ fun LiquidBottomTabs(
         if (isLightTheme) Color(0xFFFAFAFA).copy(containerAlpha)
         else Color(0xFF2C2C2C).copy(containerAlpha)
     // The floating thumb sees the dock through this tint (adjustable separately in settings).
-    val thumbContainerColor = containerColor.copy(alpha = DockSettings.thumbAlpha)
+    val thumbAlpha = DockSettings.thumbAlpha
+    val thumbContainerColor = containerColor.copy(alpha = thumbAlpha)
+    // Fade blur and the thumb's pressed tint out as transparency approaches 100%
+    val dockBlurFactor = (containerAlpha / 0.4f).coerceAtMost(1f)
+    val thumbEffectFactor = (thumbAlpha / 0.2f).coerceAtMost(1f)
+    // Things seen through a transparent surface are lifted by up to 5% so they read clearly
+    val dockLift = Color.White.copy(alpha = 0.05f * (1f - containerAlpha))
+    val thumbLift = Color.White.copy(alpha = 0.05f * (1f - thumbAlpha))
 
     val tabsBackdrop = rememberLayerBackdrop()
 
@@ -172,7 +179,7 @@ fun LiquidBottomTabs(
                     shape = { Capsule() },
                     effects = {
                         vibrancy()
-                        blur(8f.dp.toPx())
+                        blur(8f.dp.toPx() * dockBlurFactor)
                         lens(24f.dp.toPx(), 24f.dp.toPx())
                     },
                     layerBlock = {
@@ -181,7 +188,10 @@ fun LiquidBottomTabs(
                         scaleX = scale
                         scaleY = scale
                     },
-                    onDrawSurface = { drawRect(containerColor) }
+                    onDrawSurface = {
+                        drawRect(containerColor)
+                        drawRect(dockLift)
+                    }
                 )
                 .then(interactiveHighlight.modifier)
                 .height(64f.dp)
@@ -210,7 +220,7 @@ fun LiquidBottomTabs(
                         effects = {
                             val progress = dampedDragAnimation.pressProgress
                             vibrancy()
-                            blur(8f.dp.toPx())
+                            blur(8f.dp.toPx() * thumbEffectFactor)
                             lens(
                                 24f.dp.toPx() * progress,
                                 24f.dp.toPx() * progress
@@ -220,7 +230,10 @@ fun LiquidBottomTabs(
                             val progress = dampedDragAnimation.pressProgress
                             Highlight.Default.copy(alpha = progress)
                         },
-                        onDrawSurface = { drawRect(thumbContainerColor) }
+                        onDrawSurface = {
+                            drawRect(thumbContainerColor)
+                            drawRect(thumbLift)
+                        }
                     )
                     .then(interactiveHighlight.modifier)
                     .height(56f.dp)
@@ -283,8 +296,8 @@ fun LiquidBottomTabs(
                             alpha = 1f - progress
                         )
                         drawRect(
-                            if (isLightTheme) Color.Black.copy(alpha = 0.03f * progress)
-                            else Color.White.copy(alpha = 0.1f * progress)
+                            if (isLightTheme) Color.Black.copy(alpha = 0.03f * progress * thumbEffectFactor)
+                            else Color.White.copy(alpha = 0.1f * progress * thumbEffectFactor)
                         )
                     }
                 )
