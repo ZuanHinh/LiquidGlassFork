@@ -40,6 +40,7 @@ import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.kyant.backdrop.catalog.DockSettings
 import com.kyant.backdrop.catalog.utils.DampedDragAnimation
 import com.kyant.backdrop.catalog.utils.InteractiveHighlight
 import com.kyant.backdrop.drawBackdrop
@@ -69,9 +70,12 @@ fun LiquidBottomTabs(
     val accentColor =
         if (isLightTheme) Color(0xFF0088FF)
         else Color(0xFF0091FF)
+    val containerAlpha = DockSettings.containerAlpha
     val containerColor =
-        if (isLightTheme) Color(0xFFFAFAFA).copy(0.4f)
-        else Color(0xFF2C2C2C).copy(0.4f)
+        if (isLightTheme) Color(0xFFFAFAFA).copy(containerAlpha)
+        else Color(0xFF2C2C2C).copy(containerAlpha)
+    // The floating thumb sees the dock through this tint; keep it twice as transparent as the dock.
+    val thumbContainerColor = containerColor.copy(alpha = containerAlpha * 0.5f)
 
     val tabsBackdrop = rememberLayerBackdrop()
 
@@ -216,7 +220,7 @@ fun LiquidBottomTabs(
                             val progress = dampedDragAnimation.pressProgress
                             Highlight.Default.copy(alpha = progress)
                         },
-                        onDrawSurface = { drawRect(containerColor) }
+                        onDrawSurface = { drawRect(thumbContainerColor) }
                     )
                     .then(interactiveHighlight.modifier)
                     .height(56f.dp)
