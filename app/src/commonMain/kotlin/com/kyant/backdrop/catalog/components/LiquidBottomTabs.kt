@@ -71,7 +71,7 @@ fun LiquidBottomTabs(
         else Color(0xFF0091FF)
     val containerColor =
         if (isLightTheme) Color(0xFFFAFAFA).copy(0.4f)
-        else Color(0xFF121212).copy(0.4f)
+        else Color(0xFF2C2C2C).copy(0.4f)
 
     val tabsBackdrop = rememberLayerBackdrop()
 
@@ -278,7 +278,10 @@ fun LiquidBottomTabs(
                             else Color.White.copy(0.1f),
                             alpha = 1f - progress
                         )
-                        drawRect(Color.Black.copy(alpha = 0.03f * progress))
+                        drawRect(
+                            if (isLightTheme) Color.Black.copy(alpha = 0.03f * progress)
+                            else Color.White.copy(alpha = 0.1f * progress)
+                        )
                     }
                 )
                 .height(56f.dp)
