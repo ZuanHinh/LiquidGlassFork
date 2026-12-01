@@ -74,8 +74,8 @@ fun LiquidBottomTabs(
     val containerColor =
         if (isLightTheme) Color(0xFFFAFAFA).copy(containerAlpha)
         else Color(0xFF2C2C2C).copy(containerAlpha)
-    // The floating thumb sees the dock through this tint; keep it twice as transparent as the dock.
-    val thumbContainerColor = containerColor.copy(alpha = containerAlpha * 0.5f)
+    // The floating thumb sees the dock through this tint (adjustable separately in settings).
+    val thumbContainerColor = containerColor.copy(alpha = DockSettings.thumbAlpha)
 
     val tabsBackdrop = rememberLayerBackdrop()
 

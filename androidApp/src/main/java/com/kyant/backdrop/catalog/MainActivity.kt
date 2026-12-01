@@ -25,10 +25,16 @@ class MainActivity : ComponentActivity() {
 
     private fun loadSettings() {
         val prefs = getSharedPreferences(SettingsActivity.PREFS, MODE_PRIVATE)
-        DockSettings.setTransparencyPercent(
+        DockSettings.setDockTransparencyPercent(
             prefs.getInt(
-                SettingsActivity.KEY_TRANSPARENCY,
-                DockSettings.DEFAULT_TRANSPARENCY_PERCENT
+                SettingsActivity.KEY_DOCK_TRANSPARENCY,
+                DockSettings.DEFAULT_DOCK_TRANSPARENCY_PERCENT
+            )
+        )
+        DockSettings.setThumbTransparencyPercent(
+            prefs.getInt(
+                SettingsActivity.KEY_THUMB_TRANSPARENCY,
+                DockSettings.DEFAULT_THUMB_TRANSPARENCY_PERCENT
             )
         )
     }
