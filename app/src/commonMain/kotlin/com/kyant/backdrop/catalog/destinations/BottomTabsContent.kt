@@ -3,7 +3,11 @@ package com.kyant.backdrop.catalog.destinations
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -82,25 +86,29 @@ fun BottomTabsContent() {
                 style = TextStyle(contentColor, 34f.sp, FontWeight.Bold)
             )
 
-            // Temporary showcase: 3 equal 3:4 cards, total width = dock width
-            Row(
+            // Temporary showcase: 3:4 cards stacked vertically, each as wide as the dock
+            Column(
                 Modifier
-                    .align(Alignment.TopCenter)
+                    .fillMaxSize()
                     .statusBarsPadding()
-                    .padding(start = horizontalMargin, end = horizontalMargin, top = 88f.dp)
-                    .widthIn(max = maxDockWidth)
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12f.dp)
+                    .padding(top = 72f.dp)
+                    .verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16f.dp)
             ) {
                 placeholderGradients.forEach { colors ->
                     Box(
                         Modifier
-                            .weight(1f)
+                            .padding(horizontal = horizontalMargin)
+                            .widthIn(max = maxDockWidth)
+                            .fillMaxWidth()
                             .aspectRatio(3f / 4f)
                             .clip(RoundedCornerShape(20f.dp))
                             .background(Brush.linearGradient(colors))
                     )
                 }
+                // Keep the last card clear of the dock
+                Spacer(Modifier.navigationBarsPadding().height(120f.dp))
             }
 
             LiquidBottomTabs(
