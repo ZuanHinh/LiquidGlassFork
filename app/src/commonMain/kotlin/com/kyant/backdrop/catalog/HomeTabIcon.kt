@@ -18,10 +18,10 @@ public val HomeTabIcon: ImageVector
     _home =
       ImageVector.Builder(
           name = "HomeTabIcon",
-          defaultWidth = 48.dp,
-          defaultHeight = 48.dp,
-          viewportWidth = 48f,
-          viewportHeight = 48f,
+          defaultWidth = 24.dp,
+          defaultHeight = 24.dp,
+          viewportWidth = 24f,
+          viewportHeight = 24f,
         )
         .apply {
           path(
@@ -35,47 +35,34 @@ public val HomeTabIcon: ImageVector
             strokeLineMiter = 1f,
             pathFillType = PathFillType.Companion.NonZero,
           ) {
-            moveTo(11f, 39f)
-            horizontalLineToRelative(7.5f)
-            verticalLineTo(28f)
-            quadToRelative(0f, -0.64f, 0.43f, -1.07f)
-            reflectiveQuadTo(20f, 26.5f)
-            horizontalLineToRelative(8f)
-            quadToRelative(0.64f, 0f, 1.07f, 0.43f)
-            reflectiveQuadTo(29.5f, 28f)
-            verticalLineTo(39f)
-            horizontalLineTo(37f)
-            verticalLineTo(19.5f)
-            lineTo(24f, 9.75f)
-            lineTo(11f, 19.5f)
-            verticalLineTo(39f)
-            close()
-            moveTo(8f, 39f)
-            verticalLineTo(19.5f)
-            quadTo(8f, 18.79f, 8.32f, 18.15f)
-            reflectiveQuadTo(9.2f, 17.1f)
-            lineToRelative(13f, -9.75f)
-            quadToRelative(0.78f, -0.6f, 1.79f, -0.6f)
-            reflectiveQuadToRelative(1.81f, 0.6f)
-            lineToRelative(13f, 9.75f)
-            quadToRelative(0.56f, 0.41f, 0.88f, 1.05f)
-            reflectiveQuadTo(40f, 19.5f)
-            verticalLineTo(39f)
-            quadToRelative(0f, 1.24f, -0.88f, 2.12f)
-            reflectiveQuadTo(37f, 42f)
-            horizontalLineTo(28f)
-            quadToRelative(-0.64f, 0f, -1.07f, -0.43f)
-            reflectiveQuadTo(26.5f, 40.5f)
-            verticalLineToRelative(-11f)
-            horizontalLineToRelative(-5f)
-            verticalLineToRelative(11f)
-            quadToRelative(0f, 0.64f, -0.43f, 1.07f)
-            reflectiveQuadTo(20f, 42f)
+            moveTo(4f, 19f)
+            verticalLineTo(10f)
+            quadTo(4f, 9.52f, 4.21f, 9.1f)
+            quadTo(4.43f, 8.67f, 4.8f, 8.4f)
+            lineToRelative(6f, -4.5f)
+            quadTo(11.33f, 3.5f, 12f, 3.5f)
+            reflectiveQuadToRelative(1.2f, 0.4f)
+            lineToRelative(6f, 4.5f)
+            quadToRelative(0.38f, 0.28f, 0.59f, 0.7f)
+            quadTo(20f, 9.52f, 20f, 10f)
+            verticalLineToRelative(9f)
+            quadToRelative(0f, 0.82f, -0.59f, 1.41f)
+            reflectiveQuadTo(18f, 21f)
+            horizontalLineTo(15f)
+            quadToRelative(-0.42f, 0f, -0.71f, -0.29f)
+            quadTo(14f, 20.43f, 14f, 20f)
+            verticalLineTo(15f)
+            quadToRelative(0f, -0.43f, -0.29f, -0.71f)
+            reflectiveQuadTo(13f, 14f)
             horizontalLineTo(11f)
-            quadTo(9.76f, 42f, 8.88f, 41.12f)
-            reflectiveQuadTo(8f, 39f)
-            close()
-            moveTo(24f, 24.35f)
+            quadToRelative(-0.42f, 0f, -0.71f, 0.29f)
+            reflectiveQuadTo(10f, 15f)
+            verticalLineToRelative(5f)
+            quadToRelative(0f, 0.43f, -0.29f, 0.71f)
+            reflectiveQuadTo(9f, 21f)
+            horizontalLineTo(6f)
+            quadTo(5.18f, 21f, 4.59f, 20.41f)
+            reflectiveQuadTo(4f, 19f)
             close()
           }
         }
